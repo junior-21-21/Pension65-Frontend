@@ -1,0 +1,58 @@
+<div class="container mt-4">
+  <h2>Reportes del Sistema</h2>
+  <p class="lead">Estadísticas generadas a partir de los datos de beneficiarios.</p>
+  <hr>
+
+  <div class="row">
+    
+    <div class="col-md-4 mb-3">
+      <div class="card text-white bg-primary h-100">
+        <div class="card-body">
+          <h5 class="card-title">Total Beneficiarios</h5>
+          <p class="display-4">{{ totalBeneficiarios }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card text-white bg-success h-100">
+        <div class="card-body">
+          <h5 class="card-title">Total Pagados</h5>
+          <p class="display-4">{{ totalPagados }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card text-dark bg-warning h-100">
+        <div class="card-body">
+          <h5 class="card-title">Total Pendientes</h5>
+          <p class="display-4">{{ totalPendientes }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <h3>Beneficiarios por Distrito</h3>
+  <div class="row">
+    <div class="col-md-6">
+      <ul class="list-group">
+        <li *ngFor="let distrito of distritos" 
+            class="list-group-item d-flex justify-content-between align-items-center">
+          {{ distrito }}
+          <span class="badge bg-primary rounded-pill">
+            {{ conteoPorDistrito[distrito] }}
+          </span>
+        </li>
+
+        <li *ngIf="distritos.length === 0" class="list-group-item">
+          No hay datos de distritos para mostrar.
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>

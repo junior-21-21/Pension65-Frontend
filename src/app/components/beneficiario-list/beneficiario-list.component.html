@@ -1,0 +1,67 @@
+<div class="container mt-4">
+  <h2>Listado de Beneficiarios</h2>
+
+  <a routerLink="/beneficiarios/nuevo" class="btn btn-success mb-3">
+    + Registrar Nuevo Beneficiario
+  </a>
+  <hr>
+
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <label for="filtroDistrito" class="form-label">Filtrar por Distrito</label>
+      <input type="text" id="filtroDistrito" class="form-control" 
+             placeholder="Ej: Ayacucho"
+             [(ngModel)]="filtroDistrito" 
+             (input)="aplicarFiltros()">
+    </div>
+    
+    <div class="col-md-4">
+      <label for="filtroEstado" class="form-label">Filtrar por Estado de Pago</label>
+      <select id="filtroEstado" class="form-select"
+              [(ngModel)]="filtroEstado"
+              (change)="aplicarFiltros()">
+        <option value="">Todos</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="Pagado">Pagado</option>
+      </select>
+    </div>
+  </div>
+
+  <table class="table table-striped table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>DNI</th>
+        <th>Nombres</th>
+        <th>Edad</th>
+        <th>Distrito</th>
+        <th>Estado de Pago</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let b of beneficiarios">
+        <td>{{ b.dni }}</td>
+        <td>{{ b.nombres }}</td>
+        <td>{{ b.edad }}</td>
+        <td>{{ b.distrito }}</td>
+        <td>
+          <span [class]="b.estadoPago === 'Pagado' ? 'badge bg-success' : 'badge bg-warning'">
+            {{ b.estadoPago }}
+          </span>
+        </td>
+        <td>
+          <a [routerLink]="['/beneficiarios/editar', b.dni]" 
+             class="btn btn-sm btn-primary me-2">Editar</a>
+          
+          <button class="btn btn-sm btn-danger" 
+                  (click)="eliminarBeneficiario(b.dni)">Eliminar</button>
+        </td>
+      </tr>
+      
+      <tr *ngIf="beneficiarios.length === 0">
+        <td colspan="6" class="text-center">No hay beneficiarios que coincidan con el filtro.</td>
+      </tr>
+    </tbody>
+  </table>
+  
+</div>

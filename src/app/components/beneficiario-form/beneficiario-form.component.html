@@ -1,0 +1,74 @@
+<div class="container mt-4">
+  <h2 *ngIf="esModoEdicion; else modoNuevo">Editar Beneficiario</h2>
+  <ng-template #modoNuevo>
+    <h2>Registrar Nuevo Beneficiario</h2>
+  </ng-template>
+  <hr>
+
+  <form [formGroup]="beneficiarioForm" (ngSubmit)="onSubmit()">
+
+    <div class="mb-3 col-md-4">
+      <label for="dni" class="form-label">DNI</label>
+      <input type="text" class="form-control" id="dni" 
+             formControlName="dni" maxlength="8"
+             [readonly]="esModoEdicion">
+      
+      <div *ngIf="esCampoInvalido('dni')" class="text-danger small">
+        <div *ngIf="beneficiarioForm.get('dni')?.errors?.['required']">El DNI es obligatorio.</div>
+        <div *ngIf="beneficiarioForm.get('dni')?.errors?.['minlength'] || beneficiarioForm.get('dni')?.errors?.['maxlength']">
+          El DNI debe tener 8 dígitos.
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="nombres" class="form-label">Nombres Completos</label>
+      <input type="text" class="form-control" id="nombres" formControlName="nombres">
+      <div *ngIf="esCampoInvalido('nombres')" class="text-danger small">
+        El Nombre es obligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3 col-md-4">
+      <label for="edad" class="form-label">Edad</label>
+      <input type="number" class="form-control" id="edad" formControlName="edad">
+      <div *ngIf="esCampoInvalido('edad')" class="text-danger small">
+        <div *ngIf="beneficiarioForm.get('edad')?.errors?.['required']">La Edad es obligatoria.</div>
+        <div *ngIf="beneficiarioForm.get('edad')?.errors?.['min']">La edad debe ser 65 o más.</div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="direccion" class="form-label">Dirección</label>
+      <input type="text" class="form-control" id="direccion" formControlName="direccion">
+    </div>
+
+    <div class="mb-3 col-md-6">
+      <label for="distrito" class="form-label">Distrito</label>
+      <input type="text" class="form-control" id="distrito" formControlName="distrito">
+      <div *ngIf="esCampoInvalido('distrito')" class="text-danger small">
+        El Distrito es obligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3 col-md-4">
+      <label for="estadoPago" class="form-label">Estado de Pago</label>
+      <select class="form-select" id="estadoPago" formControlName="estadoPago">
+        <option value="Pendiente">Pendiente</option>
+        <option value="Pagado">Pagado</option>
+      </select>
+    </div>
+
+    <hr>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary" [disabled]="beneficiarioForm.invalid">
+        Guardar Beneficiario
+      </button>
+      <a routerLink="/beneficiarios" class="btn btn-secondary">
+        Cancelar
+      </a>
+    </div>
+
+  </form>
+</div>
